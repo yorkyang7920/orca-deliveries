@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引蓄转 SOP · 小样B 产品操作台</title>
+<style>
+:root{
+  --white:#FFFFFF; --panel:#FAFAFC; --ink:#1E293B; --ink-2:#475569;
+  --line:#E2E8F0; --line-2:#EEF2F7; --purple:#7C3AED; --purple-wash:#F5F3FF;
+  --muted:#94A3B8; --ok:#059669; --danger:#DC2626; --danger-wash:#FEF2F2;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--panel);color:var(--ink);font-family:var(--sans);
+  font-size:12.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+button{font-family:inherit;cursor:pointer}
+
+.console{max-width:480px;margin:0 auto;background:var(--white);min-height:100vh;
+  box-shadow:0 0 0 1px var(--line)}
+
+/* 顶栏 */
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:3px;background:var(--purple);flex:0 0 auto}
+.topbar .name{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.topbar .ver{margin-left:auto;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.05em}
+
+/* 阶段导航 */
+.stages{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto}
+.stage{flex:1 0 auto;min-width:64px;text-align:center;padding:10px 6px;font-size:11.5px;
+  color:var(--ink-2);border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;
+  display:flex;flex-direction:column;align-items:center;gap:2px}
+.stage .sn{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.08em}
+.stage.active{color:var(--purple);border-bottom-color:var(--purple);font-weight:800;background:var(--purple-wash)}
+.stage.active .sn{color:var(--purple)}
+
+/* 状态条 */
+.status{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--purple-wash);
+  border-bottom:1px solid var(--line)}
+.status .pill{font-size:10px;font-weight:800;color:#fff;background:var(--purple);padding:2px 8px;border-radius:20px}
+.status .q{font-size:12px;color:var(--ink);font-weight:600}
+.status .q b{color:var(--purple)}
+
+/* 紧凑闭环图 */
+.loop-wrap{padding:12px 10px 4px}
+.fig-t{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.1em;padding:0 8px 4px}
+.loop{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node rect{fill:var(--white);stroke:var(--line);stroke-width:1.5;transition:all .15s}
+.node:hover rect,.node.on rect{stroke:var(--purple);stroke-width:2.5;fill:var(--purple-wash)}
+.node .nn{font-size:10px;fill:var(--purple);font-weight:800}
+.node .nt{font-size:11px;fill:var(--ink);font-weight:700}
+.arrow{fill:none;stroke:#CBD5E1;stroke-width:2}
+.arrow-hd{fill:#CBD5E1}
+.return{fill:none;stroke:var(--purple);stroke-width:2;stroke-dasharray:4 3}
+.return-hd{fill:var(--purple)}
+.ret-lbl{font-size:9px;fill:var(--purple);font-weight:700}
+
+/* 任务卡 */
+.task{margin:8px 12px 16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.task-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line-2)}
+.task-head .id{font-size:10px;font-weight:800;color:var(--purple);background:var(--purple-wash);
+  padding:2px 7px;border-radius:5px;letter-spacing:.05em}
+.task-head h2{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.task-head .badge{margin-left:auto;font-size:10px;font-weight:700;color:var(--ok)}
+.goal-row{padding:10px 14px;background:var(--panel);font-size:12px;color:var(--ink-2)}
+.goal-row b{color:var(--purple)}
+
+.meta-grid{display:grid;grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--line-2)}
+.meta{padding:10px 14px;border-bottom:1px solid var(--line-2)}
+.meta:last-child{border-bottom:none}
+.meta .mk{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.08em}
+.meta .mv{font-size:12px;color:var(--ink);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chip{font-size:10.5px;color:var(--ink-2);background:var(--panel);border:1px solid var(--line);
+  padding:2px 7px;border-radius:6px}
+
+/* 步骤清单 */
+.steps{padding:10px 14px 4px}
+.steps-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.steps-h .t{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.08em}
+.prog{font-size:10px;font-weight:800;color:var(--purple)}
+.progbar{height:4px;background:var(--line-2);border-radius:4px;margin-bottom:8px;overflow:hidden}
+.progbar i{display:block;height:100%;width:0;background:var(--purple);transition:width .2s}
+.step{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--line-2);cursor:pointer}
+.step:last-child{border-bottom:none}
+.cbx{flex:0 0 17px;height:17px;border:1.5px solid var(--line);border-radius:4px;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:transparent;transition:all .15s}
+.step.done .cbx{background:var(--purple);border-color:var(--purple);color:#fff}
+.step .sb{flex:1}
+.step .st{font-size:12px;font-weight:600}
+.step .talk{font-size:11px;color:var(--ink-2);margin-top:2px;padding-left:8px;border-left:2px solid var(--purple-wash)}
+.step .talk::before{content:"话术 ";color:var(--purple);font-weight:800;font-size:9.5px}
+
+/* 禁做 + 来源 */
+.ban{margin:0 14px 12px;background:var(--danger-wash);border-radius:8px;padding:9px 11px;font-size:11.5px;color:var(--danger)}
+.ban b{font-weight:800}
+details.src{margin:0 14px 14px;border-top:1px solid var(--line-2);padding-top:9px}
+details.src summary{font-size:11px;color:var(--purple);font-weight:700;cursor:pointer;list-style:none}
+details.src summary::-webkit-details-marker{display:none}
+details.src summary::before{content:"▸ "}
+details.src[open] summary::before{content:"▾ "}
+details.src .b{font-size:10.5px;color:var(--ink-2);margin-top:6px;line-height:1.6}
+
+.foot{padding:4px 16px 24px;font-size:10px;color:var(--muted);text-align:center;line-height:1.7}
+
+/* 桌面：更宽的控制台，两列 */
+@media(min-width:560px){
+  .console{max-width:880px}
+  .loop-wrap{padding:16px 24px 4px}
+  .loop{max-width:520px;margin:0 auto}
+  .meta-grid{grid-template-columns:repeat(3,1fr)}
+  .meta{border-bottom:1px solid var(--line-2);border-right:1px solid var(--line-2)}
+  .meta:last-child{border-right:none}
+  .task{margin:14px 20px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="console">
+
+  <div class="topbar">
+    <span class="dot"></span>
+    <span class="name">引蓄转 · 操作台</span>
+    <span class="ver">SOP / v小样B</span>
+  </div>
+
+  <div class="stages" id="stages">
+    <button class="stage active" data-stage="lead"><span class="sn">01</span>引流获客</button>
+    <button class="stage" data-stage="nourish"><span class="sn">02</span>强蓄养</button>
+    <button class="stage" data-stage="convert"><span class="sn">03</span>集中转化</button>
+    <button class="stage" data-stage="split"><span class="sn">04</span>成单裂变</button>
+  </div>
+
+  <div class="status">
+    <span class="pill">待办</span>
+    <span class="q" id="q">当前：<b>新线索进来，我现在该做什么？</b></span>
+  </div>
+
+  <div class="loop-wrap">
+    <div class="fig-t">业务闭环 · 点节点切换阶段</div>
+    <svg class="loop" viewBox="0 0 400 160" role="img" aria-label="引蓄转闭环流程图，可点击节点">
+      <defs>
+        <marker id="bh" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" class="arrow-hd"/></marker>
+        <marker id="pr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" class="return-hd"/></marker>
+      </defs>
+      <path class="arrow" d="M92 40 L104 40" marker-end="url(#bh)"/>
+      <path class="arrow" d="M192 40 L204 40" marker-end="url(#bh)"/>
+      <path class="arrow" d="M292 40 L304 40" marker-end="url(#bh)"/>
+      <path class="return" d="M348 66 C 348 118 148 118 148 68" marker-end="url(#pr)"/>
+      <text class="ret-lbl" x="248" y="104" text-anchor="middle">未转化回炉 → 回二级群再蓄养</text>
+      <g class="node on" data-node="lead" role="button" tabindex="0" aria-label="引流获客">
+        <rect x="6" y="18" width="84" height="44" rx="9"/>
+        <text class="nn" x="13" y="33">01</text><text class="nt" x="13" y="50">引流获客</text>
+      </g>
+      <g class="node" data-node="nourish" role="button" tabindex="0" aria-label="强蓄养">
+        <rect x="106" y="18" width="84" height="44" rx="9"/>
+        <text class="nn" x="113" y="33">02</text><text class="nt" x="113" y="50">强蓄养</text>
+      </g>
+      <g class="node" data-node="convert" role="button" tabindex="0" aria-label="集中转化">
+        <rect x="206" y="18" width="84" height="44" rx="9"/>
+        <text class="nn" x="213" y="33">03</text><text class="nt" x="213" y="50">集中转化</text>
+      </g>
+      <g class="node" data-node="split" role="button" tabindex="0" aria-label="成单裂变">
+        <rect x="306" y="18" width="84" height="44" rx="9"/>
+        <text class="nn" x="313" y="33">04</text><text class="nt" x="313" y="50">成单裂变</text>
+      </g>
+    </svg>
+  </div>
+
+  <section class="task" id="task">
+    <div class="task-head">
+      <span class="id">SOP 3.1</span>
+      <h2>电咨 · 外呼</h2>
+      <span class="badge" id="taskBadge">● 进行中</span>
+    </div>
+    <div class="goal-row">目标：不是成交，是<b>加微信</b>；成交是私域的事。</div>
+
+    <div class="meta-grid">
+      <div class="meta"><div class="mk">何时触发</div><div class="mv">
+        <div class="chips"><span class="chip">线索 30′ 内破冰</span><span class="chip">7′ 未互动激活</span><span class="chip">政策／续费窗口</span></div>
+      </div></div>
+      <div class="meta"><div class="mk">照哪几步做</div><div class="mv">15 秒结构：3″确认 → 5″钩子 → 5″价值 → 2″加微</div></div>
+      <div class="meta"><div class="mk">做到什么算完成</div><div class="mv">加微成功＋标签齐全（状态／来源／孩子／时间）；未接听不追呼</div></div>
+    </div>
+
+    <div class="steps">
+      <div class="steps-h"><span class="t">执行步骤 · 点行勾选并展开话术</span><span class="prog" id="prog">0/5</span></div>
+      <div class="progbar"><i id="progbar"></i></div>
+      <div class="step"><div class="cbx">✓</div><div class="sb"><div class="st">破冰外呼</div><div class="talk">您领取的学科测评报告我帮您发到微信上。</div></div></div>
+      <div class="step"><div class="cbx">✓</div><div class="sb"><div class="st">抛政策／学科钩子</div><div class="talk">中考政策刚出了变化，我帮您整理了解读。</div></div></div>
+      <div class="step"><div class="cbx">✓</div><div class="sb"><div class="st">讲清可发资料价值</div><div class="talk">政策解读、白皮书、行事历、测评报告，我发您微信。</div></div></div>
+      <div class="step"><div class="cbx">✓</div><div class="sb"><div class="st">引导加微信</div><div class="talk">报告发微信方便随时看，我加您通过一下。</div></div></div>
+      <div class="step"><div class="cbx">✓</div><div class="sb"><div class="st">加微即打标签</div><div class="talk">状态／来源／时间标签如 2608W1；首次沟通后补孩子标签。</div></div></div>
+    </div>
+
+    <div class="ban"><b>禁做</b>：外呼谈价、逼单；内部费用数字勿对外宣。</div>
+    <details class="src">
+      <summary>来源与待核</summary>
+      <div class="b">来源：01 P9~P11、P37；01 P10 十五秒结构；01 P7 内部数字。<br>材料时点 2026-12-05，引用须回看原文；不按今天外推。</div>
+    </details>
+  </section>
+
+  <p class="foot">小样 B · 产品操作台　｜　阶段导航＋任务卡，给反复查用<br>风格由老板定，定稿后扩全文</p>
+</div>
+
+<script>
+(function(){
+  var q=document.getElementById('q');
+  var stageCopy={
+    lead:'当前：<b>新线索进来，我现在该做什么？</b>',
+    nourish:'当前：<b>加微后怎么把人养熟？</b>',
+    convert:'当前：<b>什么窗口集中签单？</b>',
+    split:'当前：<b>成单后怎么带回新客？</b>'
+  };
+  var stages=document.querySelectorAll('.stage'),nodes=document.querySelectorAll('.node');
+  function setStage(s){
+    stages.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-stage')===s)});
+    nodes.forEach(function(n){n.classList.toggle('on',n.getAttribute('data-node')===s)});
+    q.innerHTML=stageCopy[s]||stageCopy.lead;
+  }
+  stages.forEach(function(b){b.addEventListener('click',function(){setStage(b.getAttribute('data-stage'))})});
+  nodes.forEach(function(n){
+    n.addEventListener('click',function(){setStage(n.getAttribute('data-node'))});
+    n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setStage(n.getAttribute('data-node'))}});
+  });
+  var steps=document.querySelectorAll('.step'),prog=document.getElementById('prog'),bar=document.getElementById('progbar');
+  function upd(){var d=0;steps.forEach(function(s){if(s.classList.contains('done'))d++});
+    prog.textContent=d+'/'+steps.length;bar.style.width=(d/steps.length*100)+'%';}
+  steps.forEach(function(s){s.addEventListener('click',function(){s.classList.toggle('done');upd()})});
+})();
+</script>
+</body>
+</html>
