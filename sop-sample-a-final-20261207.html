@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引蓄转 SOP · 小样A 品牌编辑页</title>
+<style>
+:root{
+  --mist:#F5F7FA; --paper:#FFFFFF; --ink:#111827; --ink-2:#4B5563;
+  --muted:#9CA3AF; --line:#E5E7EB; --cobalt:#2563EB; --cobalt-wash:#EFF6FF;
+  --danger:#DC2626; --danger-wash:#FEF2F2;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--mist);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+button{font-family:inherit;cursor:pointer}
+
+/* ---------- 手机首屏壳 ---------- */
+.sheet{max-width:520px;margin:0 auto;background:var(--paper);min-height:100vh}
+
+/* ---------- 顶部 ---------- */
+.masthead{padding:38px 30px 0}
+.kicker{font-size:11px;letter-spacing:.24em;color:var(--cobalt);font-weight:700;text-transform:uppercase}
+.masthead h1{font-size:40px;line-height:1.16;letter-spacing:-.03em;font-weight:800;margin-top:16px}
+.masthead h1 em{font-style:normal;color:var(--cobalt)}
+.mainline{font-size:16px;color:var(--ink-2);margin-top:18px;max-width:360px}
+.underline{width:52px;height:3px;background:var(--cobalt);margin-top:20px}
+
+/* ---------- 闭环图（视觉主角） ---------- */
+.figure{padding:30px 20px 8px}
+.fig-cap{font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:700;
+  text-transform:uppercase;padding:0 10px;margin-bottom:6px}
+.loop{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5;transition:all .2s}
+.node:hover rect,.node.on rect{stroke:var(--cobalt);stroke-width:2.5;fill:var(--cobalt-wash)}
+.node .num{font-size:10px;fill:var(--cobalt);font-weight:800;letter-spacing:.1em}
+.node .ttl{font-size:14px;fill:var(--ink);font-weight:700}
+.node .sub{font-size:9.5px;fill:var(--ink-2)}
+.node.on .ttl{fill:var(--cobalt)}
+.arrow{fill:none;stroke:#CBD5E1;stroke-width:2}
+.arrow-hd{fill:#CBD5E1}
+.return{fill:none;stroke:var(--cobalt);stroke-width:2;stroke-dasharray:5 4}
+.return-hd{fill:var(--cobalt)}
+.ret-lbl{font-size:10px;fill:var(--cobalt);font-weight:700}
+
+/* ---------- 交互反馈面板 ---------- */
+.now{padding:8px 30px 0}
+.now-label{font-size:11px;letter-spacing:.14em;color:var(--cobalt);font-weight:800;text-transform:uppercase}
+.now-box{margin-top:10px;border-left:3px solid var(--cobalt);background:var(--cobalt-wash);
+  padding:16px 18px;border-radius:0 10px 10px 0}
+.now-box h3{font-size:19px;line-height:1.5;margin-bottom:6px}
+.now-box p{font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- 四场景入口 ---------- */
+.entries{padding:32px 30px 0}
+.entries h2{font-size:13px;letter-spacing:.1em;color:var(--muted);font-weight:700;text-transform:uppercase;margin-bottom:14px}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.entry{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:18px 16px;transition:all .2s}
+.entry:hover{border-color:var(--cobalt);transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,.08)}
+.entry .e-num{font-size:11px;color:var(--cobalt);font-weight:800;letter-spacing:.1em}
+.entry .e-ttl{font-size:17px;font-weight:700;margin:6px 0 2px}
+.entry .e-sub{font-size:12px;color:var(--ink-2)}
+
+/* ---------- 电咨操作卡 ---------- */
+.scene-card{margin:34px 20px 40px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.scene-head{padding:24px 24px 20px}
+.scene-head .tag{display:inline-block;font-size:11px;letter-spacing:.1em;color:var(--paper);
+  background:var(--ink);padding:3px 10px;border-radius:20px;font-weight:700}
+.scene-head h2{font-size:26px;line-height:1.3;letter-spacing:-.02em;margin-top:12px}
+.scene-head .goal{font-size:14px;color:var(--ink-2);margin-top:8px}
+.scene-head .goal b{color:var(--cobalt)}
+.facts{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+.fact{padding:16px 24px;border-bottom:1px solid var(--line)}
+.fact .k{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:800;text-transform:uppercase}
+.fact .v{font-size:14px;color:var(--ink);margin-top:4px}
+.steps{padding:20px 24px 4px}
+.steps h3{font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:800;text-transform:uppercase;margin-bottom:12px}
+.step{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.step:last-child{border-bottom:none}
+.step .idx{flex:0 0 26px;height:26px;border-radius:50%;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--muted);transition:all .2s}
+.step.done .idx{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.step .body{flex:1}
+.step .t{font-size:14px;font-weight:600}
+.step .talk{font-size:12.5px;color:var(--ink-2);margin-top:3px;display:none}
+.step.open .talk{display:block}
+.step .talk::before{content:"话术  ";color:var(--cobalt);font-weight:800;font-size:11px;letter-spacing:.08em}
+.hint{font-size:11.5px;color:var(--muted);padding:6px 24px 14px}
+details.sources{margin:0 24px 24px;border-top:1px solid var(--line);padding-top:14px}
+details.sources summary{font-size:12px;color:var(--cobalt);font-weight:700;cursor:pointer;list-style:none}
+details.sources summary::-webkit-details-marker{display:none}
+details.sources summary::before{content:"＋ ";font-weight:800}
+details.sources[open] summary::before{content:"－ "}
+details.sources .src-body{font-size:11.5px;color:var(--ink-2);margin-top:8px;line-height:1.7}
+.ban{margin:0 24px 24px;background:var(--danger-wash);border-radius:10px;padding:12px 14px;
+  font-size:12.5px;color:var(--danger)}
+.ban b{font-weight:800}
+
+.foot{padding:0 30px 40px;text-align:center;font-size:11px;color:var(--muted);line-height:1.9}
+
+/* ---------- 桌面 ---------- */
+@media(min-width:560px){
+  .sheet{max-width:900px;box-shadow:0 0 0 1px var(--line)}
+  .masthead{padding:56px 64px 0}
+  .masthead h1{font-size:60px}
+  .mainline{font-size:18px;max-width:520px}
+  .figure{padding:40px 64px 8px}
+  .loop{max-width:560px;margin:0 auto}
+  .now{padding:8px 64px 0}
+  .entries{padding:40px 64px 0}
+  .entry-grid{grid-template-columns:repeat(4,1fr)}
+  .entry .e-ttl{font-size:19px}
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .fact{border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+  .fact:last-child{border-right:none}
+  .scene-card{margin:44px 64px 48px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="kicker">新东方佛山 · 引蓄转业务体系</div>
+    <h1>一张图看懂<br><em>引蓄转</em></h1>
+    <p class="mainline">把线索变成信任，把信任变成报名，再让报名的人带回新的人——一个不停转的圈。</p>
+    <div class="underline"></div>
+  </header>
+
+  <!-- 视觉主角：可点闭环图 -->
+  <div class="figure">
+    <div class="fig-cap">业务闭环 · 点击节点看你现在该做什么</div>
+    <svg class="loop" viewBox="0 0 360 250" role="img" aria-label="引蓄转闭环流程图，可点击四个节点">
+      <defs>
+        <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="arrow-hd"/></marker>
+        <marker id="rh" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" class="return-hd"/></marker>
+      </defs>
+      <!-- 实线闭环 -->
+      <path class="arrow" d="M132 52 L226 52" marker-end="url(#ah)"/>
+      <path class="arrow" d="M288 80 L288 154" marker-end="url(#ah)"/>
+      <path class="arrow" d="M228 188 L134 188" marker-end="url(#ah)"/>
+      <path class="arrow" d="M72 160 L72 80" marker-end="url(#ah)"/>
+      <!-- 未转化回炉：虚线从转化折返蓄养 -->
+      <path class="return" d="M226 168 C 196 142 196 104 226 84" marker-end="url(#rh)"/>
+      <text class="ret-lbl" x="128" y="128">未转化回炉</text>
+      <text class="ret-lbl" x="128" y="142" style="font-weight:400;font-size:9px">回二级群再蓄养</text>
+      <!-- 节点 -->
+      <g class="node" data-node="lead" role="button" tabindex="0" aria-label="引流获客">
+        <rect x="18" y="24" width="114" height="56" rx="12"/>
+        <text class="num" x="30" y="42">① 获客</text>
+        <text class="ttl" x="30" y="60">引流获客</text>
+        <text class="sub" x="30" y="73">加微信＋手机号</text>
+      </g>
+      <g class="node" data-node="nourish" role="button" tabindex="0" aria-label="强蓄养">
+        <rect x="228" y="24" width="114" height="56" rx="12"/>
+        <text class="num" x="240" y="42">② 建信</text>
+        <text class="ttl" x="240" y="60">强蓄养</text>
+        <text class="sub" x="240" y="73">一级群→二级群</text>
+      </g>
+      <g class="node" data-node="convert" role="button" tabindex="0" aria-label="集中转化">
+        <rect x="228" y="160" width="114" height="56" rx="12"/>
+        <text class="num" x="240" y="178">③ 成交</text>
+        <text class="ttl" x="240" y="196">集中转化</text>
+        <text class="sub" x="240" y="209">续班窗／开窗月</text>
+      </g>
+      <g class="node" data-node="split" role="button" tabindex="0" aria-label="成单裂变">
+        <rect x="18" y="160" width="114" height="56" rx="12"/>
+        <text class="num" x="30" y="178">④ 裂变</text>
+        <text class="ttl" x="30" y="196">成单裂变</text>
+        <text class="sub" x="30" y="209">老带新·新带新</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- 交互反馈 -->
+  <div class="now">
+    <div class="now-label">你现在该做什么</div>
+    <div class="now-box">
+      <h3 id="nowTitle">点上面任意节点</h3>
+      <p id="nowText">或直接从下方选一个场景。默认从「新线索进来」开始。</p>
+    </div>
+  </div>
+
+  <!-- 四场景入口 -->
+  <div class="entries">
+    <h2>选一个场景开工</h2>
+    <div class="entry-grid">
+      <button class="entry" data-scene="lead">
+        <div class="e-num">01 / 引流端</div>
+        <div class="e-ttl">电咨</div>
+        <div class="e-sub">新线索第一通电话</div>
+      </button>
+      <button class="entry" data-scene="face">
+        <div class="e-num">02 / 到店</div>
+        <div class="e-ttl">面咨</div>
+        <div class="e-sub">政策焦虑转学规</div>
+      </button>
+      <button class="entry" data-scene="lecture">
+        <div class="e-num">03 / 活动</div>
+        <div class="e-ttl">讲座</div>
+        <div class="e-sub">引流＋调研＋老带新</div>
+      </button>
+      <button class="entry" data-scene="private">
+        <div class="e-num">04 / 私域</div>
+        <div class="e-ttl">私域蓄养</div>
+        <div class="e-sub">信任账户与标签</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- 电咨操作卡 -->
+  <section class="scene-card" id="dianzi">
+    <div class="scene-head">
+      <span class="tag">场景 01 · 电咨</span>
+      <h2>新线索进来，<br>第一通电话怎么做</h2>
+      <p class="goal">目标不是成交，是<b>加微信</b>；成交是私域的事。</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="k">何时触发</div><div class="v">线索进来 30 分钟内破冰；微信 7 天未互动激活；成绩／政策／续费窗口关键外呼。</div></div>
+      <div class="fact"><div class="k">照哪几步做</div><div class="v">15 秒黄金结构：3 秒确认身份 → 5 秒抛钩子 → 5 秒讲价值 → 2 秒引导加微信。</div></div>
+      <div class="fact"><div class="k">做到什么算完成</div><div class="v">加微成功、标签齐全（状态＋来源＋孩子＋时间）；未接听不反复追呼。</div></div>
+    </div>
+    <div class="steps" id="stepList">
+      <h3>点步骤展开话术 · 可逐条勾选</h3>
+      <div class="step" data-step="0"><div class="idx">1</div><div class="body"><div class="t">破冰外呼</div><div class="talk">您领取的学科测评报告我帮您发到微信上。</div></div></div>
+      <div class="step" data-step="1"><div class="idx">2</div><div class="body"><div class="t">抛政策／学科钩子</div><div class="talk">中考政策刚出了变化，我帮您整理了解读。</div></div></div>
+      <div class="step" data-step="2"><div class="idx">3</div><div class="body"><div class="t">讲清可发资料价值</div><div class="talk">政策解读、白皮书、行事历、测评报告，都由我发您微信。</div></div></div>
+      <div class="step" data-step="3"><div class="idx">4</div><div class="body"><div class="t">引导加微信</div><div class="talk">报告发微信上方便您随时看，我加您通过一下。</div></div></div>
+      <div class="step" data-step="4"><div class="idx">5</div><div class="body"><div class="t">加微即打标签</div><div class="talk">状态／来源／时间标签，如 2608W1；首次沟通后补孩子标签。</div></div></div>
+    </div>
+    <div class="hint" id="stepHint">已走 0 / 5 步</div>
+    <div class="ban"><b>禁止</b>：外呼谈价、逼单；内部费用数字勿对外宣。</div>
+    <details class="sources">
+      <summary>来源与待核（点击展开）</summary>
+      <div class="src-body">来源：01 P9~P11、P37；01 P10 十五秒结构；01 P7 内部数字。<br>材料时点 2026-12-05，引用须回看原文；不按今天外推。</div>
+    </details>
+  </section>
+
+  <p class="foot">小样 A · 品牌编辑页　｜　只看懂一件事：这是个不停转的圈<br>风格由老板定，定稿后扩全文</p>
+</div>
+
+<script>
+(function(){
+  var nowTitle=document.getElementById('nowTitle'),nowText=document.getElementById('nowText');
+  var copy={
+    lead:['① 引流获客 · 新线索进来','30 分钟内破冰，目标是把人加进微信——不是当场成交。点「电咨」看逐步怎么做。'],
+    nourish:['② 强蓄养 · 先建信任','一级群轻蓄养、二级群重度蓄养＋深聊；信任到 40° 以上再谈转化。'],
+    convert:['③ 集中转化 · 只在窗口做','续班窗口与开窗月集中签单；客户分层、老带新、新带新一起上。'],
+    split:['④ 成单裂变 · 让老客带新客','讲座结束必约老带新；成单是下一次裂变的起点，回到获客。']
+  };
+  var nodes=document.querySelectorAll('.node');
+  function activate(el){
+    nodes.forEach(function(n){n.classList.remove('on')});
+    el.classList.add('on');
+    var c=copy[el.getAttribute('data-node')]||copy.lead;
+    nowTitle.textContent=c[0];nowText.textContent=c[1];
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click',function(){activate(n)});
+    n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();activate(n)}});
+  });
+  document.querySelectorAll('.entry').forEach(function(b){
+    b.addEventListener('click',function(){
+      var s=b.getAttribute('data-scene');
+      if(s==='lead'){
+        activate(document.querySelector('[data-node="lead"]'));
+        nowTitle.textContent='新线索进来 · 我现在该做什么';
+        nowText.textContent='看下面的电咨卡：先确认触发，再走 15 秒结构 5 步，做到加微＋标签齐全即完成。';
+        document.getElementById('dianzi').scrollIntoView({behavior:'smooth',block:'start'});
+      }else{
+        var m={face:'面咨：把政策焦虑转成学情诊断与学习规划，落到首单。',
+               lecture:'讲座：引流入口＋反馈表调研＋结束必约老带新。',
+               private:'私域蓄养：五维标签＋点圈群矩阵＋信任账户，未转化回群再养。'};
+        nowTitle.textContent=b.querySelector('.e-ttl').textContent+' · 场景说明';
+        nowText.textContent=m[s];
+      }
+    });
+  });
+  var steps=document.querySelectorAll('.step'),hint=document.getElementById('stepHint');
+  function upd(){var d=0;steps.forEach(function(s){if(s.classList.contains('done'))d++});hint.textContent='已走 '+d+' / '+steps.length+' 步';}
+  steps.forEach(function(s){
+    s.addEventListener('click',function(){s.classList.toggle('done');s.classList.toggle('open');upd()});
+  });
+})();
+</script>
+</body>
+</html>
