@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A · 现代编辑风 · 引蓄转 SOP 小样</title>
+<style>
+:root{
+  --bg:#F2F4F7; --surface:#FFFFFF; --ink:#0F172A; --ink-soft:#475569;
+  --accent:#1D4ED8; --accent-soft:#DBEAFE; --line:#E2E8F0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:430px;margin:0 auto;padding:32px 22px 60px}
+.eyebrow{font-size:11px;letter-spacing:.22em;font-weight:700;color:var(--accent);text-transform:uppercase;margin-bottom:20px}
+h1{font-size:38px;line-height:1.18;letter-spacing:-.02em;font-weight:800;margin-bottom:18px}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:16px;line-height:1.7;color:var(--ink-soft);margin-bottom:36px}
+.section-label{font-size:11px;letter-spacing:.16em;color:var(--ink-soft);font-weight:700;margin:36px 0 16px;text-transform:uppercase}
+/* 闭环图 */
+.loop{background:var(--surface);border-radius:20px;padding:24px 20px;box-shadow:0 8px 30px rgba(15,23,42,.06);margin-bottom:8px}
+.loop svg{width:100%;height:auto;display:block}
+.flow-node{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.flow-node.active{fill:var(--accent)}
+.flow-t{fill:var(--ink);font-size:13px;font-weight:700;font-family:inherit}
+.flow-t.active{fill:#fff}
+.flow-s{fill:var(--ink-soft);font-size:10px;font-family:inherit}
+.flow-arrow{stroke:var(--accent);stroke-width:2;fill:none}
+.flow-back{stroke:var(--ink-soft);stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+.flow-back-t{fill:var(--ink-soft);font-size:9.5px;font-family:inherit}
+/* 场景入口 */
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.entry{background:var(--surface);border-radius:16px;padding:20px 16px;text-decoration:none;color:var(--ink);box-shadow:0 6px 24px rgba(15,23,42,.05);border-top:3px solid var(--accent);transition:transform .15s}
+.entry:nth-child(2),.entry:nth-child(4){border-top-color:var(--ink-soft)}
+.entry .n{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.1em}
+.entry:nth-child(2) .n,.entry:nth-child(4) .n{color:var(--ink-soft)}
+.entry .t{font-size:17px;font-weight:800;margin:6px 0}
+.entry .d{font-size:12px;color:var(--ink-soft);line-height:1.5}
+/* 电咨卡 */
+.card{background:var(--surface);border-radius:20px;padding:26px 22px;box-shadow:0 8px 30px rgba(15,23,42,.06)}
+.card h2{font-size:24px;font-weight:800;margin-bottom:6px;letter-spacing:-.01em}
+.card .meta{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:22px}
+.block{margin-bottom:22px}
+.block .k{font-size:11px;letter-spacing:.14em;color:var(--ink-soft);font-weight:800;margin-bottom:10px;text-transform:uppercase}
+.steps{list-style:none}
+.steps li{position:relative;padding-left:34px;margin-bottom:14px;font-size:14px;line-height:1.6}
+.steps li .num{position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.say{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;margin-top:8px;color:var(--ink)}
+.say b{color:var(--accent)}
+.done{background:#ECFDF5;border-radius:12px;padding:12px 14px;font-size:13px;color:#065F46}
+.no{background:#FEF2F2;border-radius:12px;padding:12px 14px;font-size:13px;color:#991B1B}
+details{margin-top:8px;font-size:12px;color:var(--ink-soft)}
+summary{cursor:pointer;font-weight:700}
+.foot{text-align:center;font-size:11px;color:var(--ink-soft);margin-top:28px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">A · Editor Style</div>
+  <h1>引蓄转<em>一体化</em><br>一线执行手册</h1>
+  <p class="lede">把招生从「找愿意买的人」变成「让买的人带人来」。先看懂这条闭环，再进入你的场景。</p>
+
+  <div class="section-label">核心闭环 · 点击节点看动作</div>
+  <div class="loop">
+    <svg viewBox="0 0 380 250" role="img" aria-label="引蓄转闭环流程图">
+      <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1D4ED8"/></marker></defs>
+      <g>
+        <rect class="flow-node active" x="8" y="20" width="164" height="52" rx="12"/>
+        <text class="flow-t active" x="90" y="44" text-anchor="middle">① 引流获客</text>
+        <text class="flow-s active" x="90" y="60" text-anchor="middle" fill="#fff">铺校率 · 地推加微</text>
+        <rect class="flow-node" x="208" y="20" width="164" height="52" rx="12"/>
+        <text class="flow-t" x="290" y="44" text-anchor="middle">② 强蓄养</text>
+        <text class="flow-s" x="290" y="60" text-anchor="middle">社群 · 学科物料</text>
+        <rect class="flow-node" x="208" y="135" width="164" height="52" rx="12"/>
+        <text class="flow-t" x="290" y="159" text-anchor="middle">③ 集中转化</text>
+        <text class="flow-s" x="290" y="175" text-anchor="middle">学规签单</text>
+        <rect class="flow-node" x="8" y="135" width="164" height="52" rx="12"/>
+        <text class="flow-t" x="90" y="159" text-anchor="middle">④ 成单裂变</text>
+        <text class="flow-s" x="90" y="175" text-anchor="middle">老带新 · 新带新</text>
+      </g>
+      <path class="flow-arrow" d="M172,46 L204,46" marker-end="url(#a)"/>
+      <path class="flow-arrow" d="M290,72 L290,131" marker-end="url(#a)"/>
+      <path class="flow-arrow" d="M208,161 L176,161" marker-end="url(#a)"/>
+      <path class="flow-arrow" d="M90,135 L90,76" marker-end="url(#a)"/>
+      <path class="flow-back" d="M90,187 L90,222 L190,222 L190,96" marker-end="url(#a)"/>
+      <text class="flow-back-t" x="140" y="238" text-anchor="middle">未转化 → 回二级群再蓄养</text>
+    </svg>
+  </div>
+
+  <div class="section-label">你现在在哪个场景？</div>
+  <div class="entries">
+    <a class="entry" href="#dianzi"><span class="n">01</span><div class="t">电咨</div><div class="d">线索进来<br>15 秒加微</div></a>
+    <a class="entry" href="#mianzi"><span class="n">02</span><div class="t">面咨</div><div class="d">政策焦虑<br>转学情诊断</div></a>
+    <a class="entry" href="#jiangzuo"><span class="n">03</span><div class="t">讲座</div><div class="d">引流入口<br>必约老带新</div></a>
+    <a class="entry" href="#siyu"><span class="n">04</span><div class="t">私域</div><div class="d">信任账户<br>持续蓄养</div></a>
+  </div>
+
+  <div class="section-label">样板卡 · 电咨（外呼）</div>
+  <div class="card" id="dianzi">
+    <h2>电咨 · 外呼</h2>
+    <div class="meta">目标：加微信，不是成交</div>
+    <div class="block"><div class="k">何时触发</div><div style="font-size:14px;line-height:1.6">线索进来 30 分钟内破冰／微信 7 天未互动激活／成绩·政策·续费窗口关键外呼。</div></div>
+    <div class="block"><div class="k">照这几步做 · 15 秒黄金结构</div>
+      <ol class="steps">
+        <li><span class="num">1</span>3 秒确认身份</li>
+        <li><span class="num">2</span>5 秒抛场景钩子</li>
+        <li><span class="num">3</span>5 秒讲具体价值</li>
+        <li><span class="num">4</span>2 秒引导加微信</li>
+        <li><span class="num">5</span>加微即打状态／来源／时间标签（如 2608W1）</li>
+        <li><span class="num">6</span>首次沟通后补孩子标签（年级／学科／薄弱点）</li>
+      </ol>
+      <div class="say"><b>破冰话术：</b>「您领取的学科测评报告，我帮您发到微信上。」</div>
+      <div class="say"><b>关键话术：</b>「中考政策刚出了变化，我帮您整理了解读。」</div>
+    </div>
+    <div class="block"><div class="k">做到什么算完成</div><div class="done">✓ 加微成功 ＋ 标签齐全（状态＋来源＋孩子＋时间）；未接听不反复追呼。</div></div>
+    <div class="block"><div class="k">红线</div><div class="no">✕ 外呼谈价、逼单；内部费用数字不对家长讲。</div></div>
+    <details><summary>来源与材料日期</summary>01 P9~P11、P37 · 历史材料，按原文记录，不按今天外推。</details>
+  </div>
+  <div class="foot">A · 现代编辑风样稿 · 只看两屏，确认风格再扩全文</div>
+</div>
+</body>
+</html>
