@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引蓄转业务体系 · SOP 可执行手册（设计版 2026-12-06）</title>
+<style>
+:root{
+  --navy:#16293A; --navy-2:#213B50; --teal:#2E6B60; --teal-soft:#EAF2EF;
+  --copper:#B9762E; --copper-soft:#FCF3E8; --bg:#F4F6F7; --surface:#FFFFFF;
+  --line:#DCE3E7; --ink:#26343E; --muted:#63717C; --faint:#91A0AA;
+  --danger:#A6463E; --danger-soft:#FCF0EE; --radius:12px;
+  --shadow:0 1px 2px rgba(22,41,58,.05),0 8px 24px rgba(22,41,58,.06);
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,"Liberation Mono",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+svg{max-width:100%}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+
+/* ============ HERO ============ */
+.hero{background:var(--navy);color:#fff;padding:50px 0 38px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:34px 34px}
+.hero-inner{position:relative;max-width:1180px;margin:0 auto;padding:0 30px}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:#9CB6C6;text-transform:uppercase;margin:0 0 14px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1.14;margin:0 0 10px}
+.hero h1 em{font-style:normal;color:#E3B57C}
+.hero-sub{font-size:16px;color:#C8D6DF;max-width:780px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-meta span{font-family:var(--mono);font-size:11px;padding:5px 11px;border:1px solid rgba(255,255,255,.22);border-radius:20px;color:#CBD9E2}
+.hero-meta span.key{background:rgba(227,181,124,.14);border-color:rgba(227,181,124,.5);color:#E3B57C}
+.flow-wrap{margin-top:30px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:16px 16px 8px;overflow-x:auto}
+.flow-wrap svg{display:block;min-width:760px;width:100%;height:auto}
+.flow-cap{font-family:var(--mono);font-size:10.5px;color:#8FA9BA;letter-spacing:.06em;padding:4px 4px 2px}
+
+/* ============ NOTICE ============ */
+.notice-bar{background:var(--copper-soft);border-bottom:1px solid #EEDCC2}
+.notice-inner{max-width:1180px;margin:0 auto;padding:14px 30px;display:flex;gap:14px;align-items:flex-start}
+.notice-tag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--copper);padding:3px 9px;border-radius:4px;white-space:nowrap;margin-top:3px}
+.notice-inner ol{margin:0;padding-left:20px;font-size:13px;color:#6A553A}
+.notice-inner li{margin:3px 0}
+
+/* ============ SHELL / NAV ============ */
+.shell{max-width:1180px;margin:0 auto;padding:30px;display:grid;grid-template-columns:214px 1fr;gap:34px;align-items:start}
+.sidenav{position:sticky;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.sidenav h2{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--faint);font-weight:700;margin:0 0 12px;text-transform:uppercase}
+.sidenav a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--muted);font-size:13.5px;padding:7px 9px;border-radius:7px;margin-bottom:2px}
+.sidenav a:hover{background:var(--teal-soft);color:var(--teal)}
+.sidenav a i{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--faint);min-width:20px}
+.sidenav .navfoot{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:11.5px;color:var(--faint);line-height:1.6}
+main{min-width:0}
+section{scroll-margin-top:16px;margin-bottom:56px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 4px}
+.sec-head .num{font-family:var(--mono);font-size:12px;color:var(--copper);font-weight:700;letter-spacing:.1em}
+.sec-head h2{font-size:25px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--navy)}
+.sec-lead{color:var(--muted);font-size:14px;margin:0 0 20px;max-width:880px}
+.divider{height:1px;background:var(--line);margin:0 0 22px}
+
+/* ============ GENERIC ============ */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+.card h3{font-size:16px;margin:0 0 10px;color:var(--navy);font-weight:700}
+.src{font-family:var(--mono);font-size:10.5px;color:var(--faint);display:block;margin-top:8px;line-height:1.6}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);margin-bottom:16px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:13.5px}
+table.wide{min-width:980px}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:#fff;font-weight:600;font-size:12.5px;white-space:nowrap}
+tbody tr:nth-child(even){background:#FAFBFC}
+tbody tr:last-child td{border-bottom:none}
+td .src{margin-top:3px}
+ul.clean{margin:8px 0;padding-left:20px}
+ul.clean li{margin:5px 0}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:12px;background:var(--teal-soft);color:var(--teal);margin-right:6px}
+.tag.warn{background:var(--copper-soft);color:var(--copper)}
+.tag.red{background:var(--danger-soft);color:var(--danger)}
+
+/* ============ OVERVIEW ============ */
+.stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:14px;margin-bottom:20px}
+.stage{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.stage.s3{border-top-color:var(--copper)}
+.stage.s4{border-top-color:var(--navy-2)}
+.stage .n{font-family:var(--mono);font-size:11px;color:var(--copper);font-weight:700;letter-spacing:.08em}
+.stage h3{margin:6px 0 8px;font-size:17px;font-weight:700;color:var(--navy)}
+.stage ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.phase-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow)}
+.phase-strip .ph{font-size:13px;padding:6px 11px;border:1px solid var(--line);border-radius:6px;background:#FBFCFC;color:var(--navy)}
+.phase-strip .ph b{font-family:var(--mono);font-size:11px;color:var(--copper);margin-right:6px}
+.phase-strip .ln{color:var(--faint);font-family:var(--mono);font-size:14px}
+.metric-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:11px 14px}
+.metric b{display:block;font-size:14px;color:var(--navy)}
+.metric span{font-size:11.5px;color:var(--muted)}
+
+/* ============ FLYWHEEL ============ */
+.fw-layout{display:grid;grid-template-columns:minmax(320px,470px) 1fr;gap:20px;align-items:start}
+.fw-svg{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.fw-svg svg{display:block;width:100%;height:auto}
+.fw-side .card{margin-bottom:14px}
+.fw-side ol{margin:8px 0 0;padding-left:20px;font-size:13.5px}
+.fw-side li{margin:5px 0}
+
+/* ============ ORG ============ */
+.org-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px;margin-bottom:18px}
+.org-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.org-card .role{font-size:13px;color:var(--muted)}
+.org-card .chg{display:flex;align-items:baseline;gap:10px;margin:9px 0 6px}
+.org-card .before{font-family:var(--mono);font-size:19px;color:var(--faint);text-decoration:line-through;text-decoration-color:#B9C6CE}
+.org-card .arw{color:var(--copper);font-family:var(--mono)}
+.org-card .after{font-family:var(--mono);font-size:27px;font-weight:800;color:var(--teal);line-height:1}
+.org-card .delta{font-family:var(--mono);font-size:11px;display:inline-block;background:var(--teal-soft);color:var(--teal);padding:2px 9px;border-radius:12px;margin-left:4px}
+.org-card .delta.cut{background:var(--danger-soft);color:var(--danger)}
+.org-card p{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.bar-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow)}
+.bar-panel h3{font-size:14px;margin:0 0 16px;color:var(--navy)}
+.bar-row{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center;margin-bottom:14px}
+.bar-row .lbl{font-size:12.5px;color:var(--muted)}
+.bar-track{display:flex;flex-direction:column;gap:5px}
+.bar{height:11px;border-radius:3px;background:#EDF1F3;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:#B9C6CE}
+.bar.after i{background:var(--teal)}
+.bar.copper i{background:var(--copper)}
+.bar-legend{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:6px}
+
+/* ============ SCENES ============ */
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.scene{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.scene-top{padding:14px 20px;background:var(--navy-2);color:#fff;display:flex;align-items:center;gap:12px}
+.scene-top .idx{font-family:var(--mono);font-size:12px;color:#E3B57C}
+.scene-top h3{margin:0;font-size:17px;font-weight:700}
+.scene-body{padding:14px 20px 18px}
+.scene-body dl{margin:0}
+.scene-body dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--copper);text-transform:uppercase;margin:12px 0 3px}
+.scene-body dt:first-child{margin-top:0}
+.scene-body dd{margin:0;font-size:13px;color:var(--ink)}
+.scene-body ul{margin:4px 0 0;padding-left:18px}
+.scene-ban{margin-top:14px;background:var(--danger-soft);border-left:3px solid var(--danger);padding:9px 12px;font-size:12.5px;color:#7D322C;border-radius:0 6px 6px 0}
+
+/* ============ TIMELINE ============ */
+.timeline-scroll{overflow-x:auto;padding:6px 0 16px}
+.timeline{display:flex;align-items:stretch;min-width:940px;position:relative;padding-top:36px}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:19px;height:2px;background:var(--line)}
+.tl-item{flex:1;padding:0 10px;position:relative;min-width:132px}
+.tl-item::before{content:"";position:absolute;top:-21px;left:16px;width:12px;height:12px;border-radius:50%;background:var(--teal);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--teal)}
+.tl-item.hot::before{background:var(--copper);box-shadow:0 0 0 2px var(--copper)}
+.tl-date{font-family:var(--mono);font-size:12px;color:var(--navy);font-weight:700;margin-bottom:6px}
+.tl-card{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:12.5px;color:var(--muted);min-height:118px}
+.tl-card b{color:var(--navy)}
+
+/* ============ TALK ============ */
+.talk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.talk{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:8px;padding:12px 15px;box-shadow:var(--shadow)}
+.talk .sc{font-family:var(--mono);font-size:10.5px;color:var(--copper);margin-bottom:4px}
+.talk q{quotes:"" "";font-size:14px;color:var(--navy);font-weight:600}
+
+/* ============ PENDING ============ */
+.pending{background:var(--danger-soft);border:1px solid #EBCBC6;border-radius:var(--radius);padding:20px 24px}
+.pending h3{color:var(--danger);margin:0 0 10px;font-size:16px}
+.pending ul{margin:0;padding-left:20px;font-size:13.5px}
+.pending li{margin:7px 0}
+
+/* ============ FOOT ============ */
+footer{background:var(--navy);color:#9CB6C6;font-size:12px;padding:24px 30px;text-align:center}
+footer b{color:#E3B57C}
+.to-top{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:19px;box-shadow:var(--shadow);z-index:9}
+
+/* ============ RESPONSIVE / PRINT ============ */
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr;padding:20px;gap:22px}
+  .sidenav{position:static;display:flex;flex-wrap:wrap;gap:3px}
+  .sidenav h2{width:100%;margin-bottom:6px}
+  .sidenav a{font-size:12.5px;padding:5px 8px}
+  .sidenav .navfoot{width:100%}
+  .hero-inner,.notice-inner{padding-left:20px;padding-right:20px}
+  .fw-layout{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff;font-size:12px}
+  .hero{background:#fff;color:#000;padding:0 0 14px;border-bottom:2px solid #000}
+  .hero::before{display:none}
+  .hero h1,.hero h1 em{color:#000}
+  .hero-sub,.eyebrow{color:#333}
+  .hero-meta span{color:#333;border-color:#999}
+  .flow-wrap{background:#fff;border:1px solid #999}
+  .flow-cap{color:#444}
+  .sidenav,.to-top{display:none!important}
+  .shell{display:block;padding:0;max-width:none}
+  .notice-inner{padding:8px 0}
+  section{break-inside:avoid-page;margin-bottom:18px}
+  .card,.stage,.org-card,.scene,.talk,.tbl-wrap,.bar-panel,.metric{box-shadow:none;break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+  .src{color:#555}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="hero-inner">
+    <p class="eyebrow">New Oriental Foshan · Internal Operating Manual</p>
+    <h1>引蓄转业务体系<br><em>SOP 可执行手册</em></h1>
+    <p class="hero-sub">一页看懂闭环，按模块展开，拿出卡片就能照做。内容来自招生顾问定稿，逐条保留来源页与材料日期。</p>
+    <div class="hero-meta">
+      <span class="key">定稿 2026-12-06</span>
+      <span>材料时点 OCR 2026-12-05</span>
+      <span>内容源：招生顾问</span>
+      <span>呈现：文档专家 · 设计版</span>
+    </div>
+
+    <div class="flow-wrap">
+      <svg viewBox="0 0 940 292" role="img" aria-labelledby="flowTitle flowDesc">
+        <title id="flowTitle">引蓄转闭环流程图</title>
+        <desc id="flowDesc">引流获客到强蓄养再到集中转化，未转化商机回二级群再蓄养，成单后进入老带新裂变。</desc>
+        <defs>
+          <marker id="flowArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#5FB49F"/></marker>
+          <marker id="flowArrowCopper" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#E3B57C"/></marker>
+        </defs>
+        <!-- 主链路箭头 -->
+        <path d="M212 78 L286 78" stroke="#5FB49F" stroke-width="2.5" fill="none" marker-end="url(#flowArrow)"/>
+        <path d="M482 78 L556 78" stroke="#5FB49F" stroke-width="2.5" fill="none" marker-end="url(#flowArrow)"/>
+        <path d="M752 78 L806 78" stroke="#E3B57C" stroke-width="2.5" fill="none" marker-end="url(#flowArrowCopper)"/>
+        <!-- 未转化回炉 -->
+        <path d="M657 128 L657 212 Q657 228 641 228 L403 228 Q387 228 387 212 L387 134" stroke="#E3B57C" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#flowArrowCopper)"/>
+        <text x="522" y="253" text-anchor="middle" fill="#E3B57C" font-size="12" font-family="monospace">未转化商机 → 回二级群再蓄养 · 等下一个转化窗口</text>
+        <!-- 节点 1 -->
+        <g>
+          <rect x="22" y="30" width="190" height="96" rx="10" fill="#213B50" stroke="#3E5D73"/>
+          <text x="117" y="68" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">① 引流获客</text>
+          <text x="117" y="94" text-anchor="middle" fill="#AFC6D4" font-size="12">精准引流 · 加微建联</text>
+        </g>
+        <!-- 节点 2 -->
+        <g>
+          <rect x="292" y="30" width="190" height="96" rx="10" fill="#1E403A" stroke="#377466"/>
+          <text x="387" y="68" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">② 强蓄养</text>
+          <text x="387" y="94" text-anchor="middle" fill="#A8CEC4" font-size="12">建信任 · 深聊分层</text>
+        </g>
+        <!-- 节点 3 -->
+        <g>
+          <rect x="562" y="30" width="190" height="96" rx="10" fill="#4A3726" stroke="#956234"/>
+          <text x="657" y="68" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">③ 集中转化</text>
+          <text x="657" y="94" text-anchor="middle" fill="#E5C9A4" font-size="12">续班窗口 · 开窗期</text>
+        </g>
+        <!-- 输出 -->
+        <g>
+          <rect x="812" y="38" width="116" height="80" rx="10" fill="rgba(255,255,255,.06)" stroke="rgba(227,181,124,.55)"/>
+          <text x="870" y="70" text-anchor="middle" fill="#E3B57C" font-size="14" font-weight="700">成单 → 裂变</text>
+          <text x="870" y="94" text-anchor="middle" fill="#BFCBD4" font-size="11">老带新 · 新带新</text>
+        </g>
+      </svg>
+      <div class="flow-cap">图 01　引蓄转闭环 · 成单即下一次裂变起点（来源：01 P17；02 招生链路升级二期试点大会 P4）</div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 读前约定 ================= -->
+<div class="notice-bar">
+  <div class="notice-inner">
+    <span class="notice-tag">读前约定</span>
+    <ol>
+      <li><b>页码口径</b>：统一用专家速查卡重定位后的本地页码（如「02 P4」指 <code>extracted/02 招生链路升级二期试点大会-赵雪涛（新）.txt</code> 的 <code>===== 第 4 页 =====</code>）；<code>业务摘要.md</code> 的「P115~200」等旧行号已作废。（来源：专家速查卡 01_招生打法.md 溯源说明）</li>
+      <li><b>材料日期</b>：编制、转化率、收入、时间节点、录取率均为材料时点数据（OCR 产出 2026-12-05），只按原文记录，不按今天外推、不作当前承诺；关键引用回看 <code>D:\CodeX\新东方\佛山资料</code> 原始 PPTX/PDF。（来源：01_招生打法.md 材料日期口径）</li>
+      <li><b>OCR 存疑</b>：3.14 P4「一贵制」疑「一贯制」；11.20 有 23 处媒体未提取；01 P38 点圈群矩阵为语义推断非逐字复原；02 P42「热枕」疑「热忱」；03 P53 致家长信有错字。引用到这些页须回看原文。（来源：02_私域运营.md 待核清单；01_招生打法.md 待核清单）</li>
+      <li><b>口径红线</b>：减少涨价逼单，改用政策、学科相关内容蓄养转化；外呼目标是加微信不是成交；讲座结束必约老带新。（来源：04_话术转化.md P36；01 P11；第二天01 P3）</li>
+    </ol>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="sidenav" aria-label="目录">
+    <h2>目录 / Contents</h2>
+    <a href="#home"><i>00</i> 闭环全景</a>
+    <a href="#overview"><i>01</i> 一页看懂全景</a>
+    <a href="#chain"><i>02</i> 四段与五阶段</a>
+    <a href="#flywheel"><i>03</i> 六大飞轮</a>
+    <a href="#org"><i>04</i> 组织架构与岗位</a>
+    <a href="#scenes"><i>05</i> 四场景 SOP</a>
+    <a href="#time"><i>06</i> 时间节奏</a>
+    <a href="#talk"><i>07</i> 话术卡与可发资料</a>
+    <a href="#pending"><i>08</i> 待核清单</a>
+    <div class="navfoot">编号对应内容模块顺序（01–08 为真实模块序号，非装饰）。<br>手机端目录置顶；打印时自动隐藏。</div>
+  </nav>
+
+  <main>
+
+    <!-- ============ 01 OVERVIEW ============ -->
+    <section id="overview">
+      <div class="sec-head"><span class="num">01</span><h2>一页看懂全景</h2></div>
+      <p class="sec-lead">四段主链路回答「谁做、做什么、做到什么标准、用什么工具」。四段关系是：引流获客 → 蓄养建信 → 集中转化 → 未转化回炉，成单即下一次裂变起点。</p>
+      <div class="divider"></div>
+
+      <div class="stage-grid">
+        <div class="stage">
+          <div class="n">STAGE ①</div>
+          <h3>精准引流</h3>
+          <ul>
+            <li><b>谁做</b>：市场（新媒体/地推）＋入口招生专员</li>
+            <li><b>做什么</b>：3 公里核心校、5 公里辐射校；地推加微一步法；四类学员分层</li>
+            <li><b>标准</b>：考核铺校率/铺班率；市占率→区占率→校占率定位洼地高地</li>
+            <li><b>工具</b>：店长工作台「校区潜力分析」、企微、标签体系</li>
+          </ul>
+          <span class="src">来源：01 P19~P22；02 招生链路升级二期试点大会 P4</span>
+        </div>
+        <div class="stage">
+          <div class="n">STAGE ②</div>
+          <h3>强蓄养＋引领进店</h3>
+          <ul>
+            <li><b>谁做</b>：入口顾问＋学科运营＋社群</li>
+            <li><b>做什么</b>：社群＋学科蓄养；一级群轻蓄养、二级群重蓄养＋转化；深聊记心声；S/A/B/C 分层</li>
+            <li><b>标准</b>：轻蓄养资料 3 次/周、重蓄养打卡营 1 次/月；每月 10min 切片＋打卡＋短视频</li>
+            <li><b>工具</b>：打卡营、全年陪跑营、学科物料、企微 1v1</li>
+          </ul>
+          <span class="src">来源：02 P4~P5；03 P53；第二天01 P6；04 P15</span>
+        </div>
+        <div class="stage s3">
+          <div class="n">STAGE ③</div>
+          <h3>签单转化（学规）</h3>
+          <ul>
+            <li><b>谁做</b>：学规/顾问</li>
+            <li><b>做什么</b>：学规签单；按客户分层集中转化，老带新、新带新</li>
+            <li><b>标准</b>：只在续班窗口与开窗期集中做；未转化商机不丢弃</li>
+            <li><b>工具</b>：学规、话术包、反馈表报名意向</li>
+          </ul>
+          <span class="src">来源：02 P4；03 P49；04 P15~P16</span>
+        </div>
+        <div class="stage s4">
+          <div class="n">STAGE ④</div>
+          <h3>未转化回社群再蓄养</h3>
+          <ul>
+            <li><b>谁做</b>：顾问＋社群</li>
+            <li><b>做什么</b>：未转化商机退回二级群继续蓄养，等待下一个转化窗口</li>
+            <li><b>标准</b>：商机不流失、进入下一轮循环；引蓄转一体化</li>
+            <li><b>工具</b>：二级群标签、商机分层表</li>
+          </ul>
+          <span class="src">来源：02 P4；01_招生打法.md 三、引蓄转闭环</span>
+        </div>
+      </div>
+
+      <div class="phase-strip">
+        <span class="ph"><b>1</b>好友蓄水</span><span class="ln">→</span>
+        <span class="ph"><b>2</b>轻度蓄水（一级群）</span><span class="ln">→</span>
+        <span class="ph"><b>3</b>重度蓄水（二级群）</span><span class="ln">→</span>
+        <span class="ph"><b>4</b>转化</span><span class="ln">→</span>
+        <span class="ph"><b>5</b>快闪/到店直转</span>
+      </div>
+      <p class="src">五阶段链路口径同上表第 1.2 节（来源：02 P4~P5、P16~P17、P20；07 P690）</p>
+
+      <div class="metric-strip">
+        <div class="metric"><b>好友实名率</b><span>飞轮对应指标</span></div>
+        <div class="metric"><b>深聊评分</b><span>飞轮对应指标</span></div>
+        <div class="metric"><b>活动参与率</b><span>飞轮对应指标</span></div>
+        <div class="metric"><b>活动完卡率</b><span>飞轮对应指标</span></div>
+        <div class="metric"><b>活动裂变率</b><span>飞轮对应指标</span></div>
+        <div class="metric"><b>好友转化率</b><span>飞轮对应指标</span></div>
+      </div>
+      <p class="src">六大飞轮对应关键指标（来源：02 P5）</p>
+    </section>
+
+    <!-- ============ 02 CHAIN ============ -->
+    <section id="chain">
+      <div class="sec-head"><span class="num">02</span><h2>四段主链路 ＋ 五阶段</h2></div>
+      <p class="sec-lead">两张明细表：四段主链路按「谁做/做什么/标准/工具」，五阶段按好友成熟度递进。表格可横向滚动查看完整列。</p>
+      <div class="divider"></div>
+
+      <h3 style="font-size:16px;color:var(--navy);margin:0 0 12px">2.1　四段主链路</h3>
+      <div class="tbl-wrap">
+        <table class="wide">
+          <thead><tr><th>段</th><th>谁做</th><th>做什么</th><th>做到什么标准</th><th>用什么工具</th><th>来源</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>① 精准引流</b></td>
+              <td>市场（新媒体/地推）＋入口招生专员</td>
+              <td>锁定 3 公里核心校、5 公里辐射校；地推加微一步法（加微同步打标签/备注/实名认证/记一条痛点）；四类学员分层（在读/历史/已加微未读/未加微）</td>
+              <td>考核从线索数改为<b>铺校率/铺班率</b>；在读按市占率→区占率→校占率定位洼地高地；每个好友可识别可画像</td>
+              <td>店长工作台「校区潜力分析」；企微；标签体系</td>
+              <td><span class="src">01 P19~P22；02 P4</span></td>
+            </tr>
+            <tr>
+              <td><b>② 强蓄养＋引领进店</b></td>
+              <td>入口顾问（执行）＋学科运营（研发）＋社群</td>
+              <td>社群＋学科强蓄养：一级群轻蓄养建信任，二级群重蓄养＋转化；深聊记录家长心声；按 S/A/B/C 商机分层</td>
+              <td>轻蓄养资料 3 次/周、重蓄养打卡营 1 次/月；每月 10min 知识点切片＋打卡积累＋家庭教育短视频；深聊评分、活动参与率、完卡率可查</td>
+              <td>打卡营；全年陪跑营；学科物料；企微 1v1</td>
+              <td><span class="src">02 P4~P5；03 P53；第二天01 P6；04 P15</span></td>
+            </tr>
+            <tr>
+              <td><b>③ 签单转化（学规）</b></td>
+              <td>学规/顾问</td>
+              <td>学规签单；按客户分层集中转化，老带新、新带新；配合活动铺垫与价格策略</td>
+              <td>转化只在续班窗口与开窗期集中做；未转化商机不丢弃</td>
+              <td>学规；话术包；反馈表报名意向</td>
+              <td><span class="src">02 P4；03 P49；04 P15~P16</span></td>
+            </tr>
+            <tr>
+              <td><b>④ 未转化回社群再蓄养</b></td>
+              <td>顾问＋社群</td>
+              <td>未转化商机退回二级群继续蓄养，等待下一个转化窗口</td>
+              <td>商机不流失、进入下一轮循环；引蓄转一体化，蓄养与转化循环</td>
+              <td>二级群标签；商机分层表</td>
+              <td><span class="src">02 P4；01_招生打法.md 三、引蓄转闭环</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-bottom:22px"><p style="margin:0"><b>四段关系：</b>引流获客 → 蓄养建信 → 集中转化 → 未转化回炉，成单即下一次裂变起点。<span class="src">来源：01 P17；02 P4</span></p></div>
+
+      <h3 style="font-size:16px;color:var(--navy);margin:0 0 12px">2.2　五阶段链路</h3>
+      <div class="tbl-wrap">
+        <table class="wide">
+          <thead><tr><th>阶段</th><th>谁做</th><th>做什么</th><th>做到什么标准</th><th>用什么工具</th><th>来源</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>1. 好友蓄水</b></td>
+              <td>市场＋入口招生专员</td>
+              <td>团送、KOL、地推加微，把目标校家长加进企微</td>
+              <td>线索标准＝<b>加微信＋手机号</b>，不是只要手机号；实名率高</td>
+              <td>加微一步法；企微实名</td>
+              <td><span class="src">01 P17、P19；02 P5</span></td>
+            </tr>
+            <tr>
+              <td><b>2. 轻度蓄水（一级群）</b></td>
+              <td>社群＋学科运营</td>
+              <td>全年陪跑营轻蓄养：资料投放、10min 切片课、打卡积累、家庭教育短视频</td>
+              <td>保障入群率/活跃度；超 200 人建新群；群标签 <code>&lt;年级标签&gt;</code>/<code>&lt;全年陪跑营标签&gt;</code></td>
+              <td>一级群；群标签；陪伴营内容日历</td>
+              <td><span class="src">02 P5；第二天01 P6</span></td>
+            </tr>
+            <tr>
+              <td><b>3. 重度蓄水（二级群）</b></td>
+              <td>入口顾问＋学科运营</td>
+              <td>打卡营重蓄养＋深聊；按节点做团送物料、蓄水营、到店活动</td>
+              <td>完卡率、深聊评分、活动参与率可量化；S/A/B/C 商机分层</td>
+              <td>二级群；打卡营；学科运营工作台</td>
+              <td><span class="src">02 P5、P20；03 P53</span></td>
+            </tr>
+            <tr>
+              <td><b>4. 转化</b></td>
+              <td>学规/顾问</td>
+              <td>客户分层、老带新、新带新集中转化</td>
+              <td>转化窗口集中在续班窗口与新生开窗月</td>
+              <td>话术包；反馈表；学规</td>
+              <td><span class="src">02 P5；03 P49；04 P15~P16</span></td>
+            </tr>
+            <tr>
+              <td><b>5. 快闪/到店直转</b></td>
+              <td>顾问＋门店</td>
+              <td>快闪活动、到店直接转化</td>
+              <td>KOL 贯穿全程；到店活动与物料节奏对齐</td>
+              <td>到店活动；通关本伴手礼</td>
+              <td><span class="src">02 P5；04 P15</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 03 FLYWHEEL ============ -->
+    <section id="flywheel">
+      <div class="sec-head"><span class="num">03</span><h2>六大飞轮</h2></div>
+      <p class="sec-lead">团送、私聊、社群活动/裂变、打卡营、团报/老带新、KOL 六个飞轮，对应六项关键指标。放射图为中心—辐条结构，非流程图。</p>
+      <div class="divider"></div>
+
+      <div class="fw-layout">
+        <div class="fw-svg">
+          <svg viewBox="0 0 560 560" role="img" aria-labelledby="fwTitle fwDesc">
+            <title id="fwTitle">六大飞轮辐射图</title>
+            <desc id="fwDesc">中心为六大飞轮，六个方向分别是团送、私聊、社群裂变、打卡营、团报老带新、KOL。</desc>
+            <g stroke="#DCE3E7" stroke-width="2">
+              <line x1="280" y1="280" x2="280" y2="90"/>
+              <line x1="280" y1="280" x2="445" y2="185"/>
+              <line x1="280" y1="280" x2="445" y2="375"/>
+              <line x1="280" y1="280" x2="280" y2="470"/>
+              <line x1="280" y1="280" x2="115" y2="375"/>
+              <line x1="280" y1="280" x2="115" y2="185"/>
+            </g>
+            <circle cx="280" cy="280" r="84" fill="#16293A"/>
+            <text x="280" y="272" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">六大飞轮</text>
+            <text x="280" y="298" text-anchor="middle" fill="#9CB6C6" font-size="12">驱动蓄养 → 转化</text>
+            <g font-family="var(--sans)" text-anchor="middle">
+              <circle cx="280" cy="90" r="54" fill="#EAF2EF" stroke="#2E6B60" stroke-width="2"/><text x="280" y="97" fill="#1E403A" font-size="16" font-weight="700">团送</text>
+              <circle cx="445" cy="185" r="54" fill="#EAF2EF" stroke="#2E6B60" stroke-width="2"/><text x="445" y="192" fill="#1E403A" font-size="16" font-weight="700">私聊</text>
+              <circle cx="445" cy="375" r="54" fill="#EAF2EF" stroke="#2E6B60" stroke-width="2"/><text x="445" y="377" fill="#1E403A" font-size="14" font-weight="700">社群活动</text><text x="445" y="396" fill="#1E403A" font-size="14" font-weight="700">/裂变</text>
+              <circle cx="280" cy="470" r="54" fill="#FCF3E8" stroke="#B9762E" stroke-width="2"/><text x="280" y="477" fill="#7A4A17" font-size="16" font-weight="700">打卡营</text>
+              <circle cx="115" cy="375" r="54" fill="#FCF3E8" stroke="#B9762E" stroke-width="2"/><text x="115" y="373" fill="#7A4A17" font-size="13" font-weight="700">团报</text><text x="115" y="392" fill="#7A4A17" font-size="13" font-weight="700">/老带新</text>
+              <circle cx="115" cy="185" r="54" fill="#EAF2EF" stroke="#2E6B60" stroke-width="2"/><text x="115" y="192" fill="#1E403A" font-size="16" font-weight="700">KOL</text>
+            </g>
+            <text x="280" y="548" text-anchor="middle" fill="#91A0AA" font-size="11" font-family="monospace">图 02　六大飞轮辐射图（来源：02 P5）</text>
+          </svg>
+        </div>
+        <div class="fw-side">
+          <div class="card">
+            <h3>飞轮 → 关键指标</h3>
+            <p style="margin:0;font-size:13.5px">团送、私聊、社群活动/裂变、打卡营、团报/老带新、KOL；对应关键指标＝好友实名率、深聊评分、活动参与率、活动完卡率、活动裂变率、好友转化率。</p>
+            <span class="src">来源：02 P5</span>
+          </div>
+          <div class="card">
+            <h3>执行要点（照此做）</h3>
+            <ol>
+              <li><b>团送</b>：5 人成团邀 4 名六年级家长，团长免费领七上教材 3 本；8 人成团加送《英语满分作文》；群内接龙、公示名单、晒好评。<span class="src">03 P38</span></li>
+              <li><b>私聊</b>：1v1 个性化欢迎、需求精准推荐、咨询解答、生日祝福；信任温度计 0°→40° 以上再谈转化。<span class="src">01 P38；02 P5；01 P42</span></li>
+              <li><b>社群活动/裂变</b>：欢迎仪式、专属福利、裂变活动、秒杀、邀请奖励；参与率与裂变率可量化。<span class="src">01 P38；02 P5</span></li>
+              <li><b>打卡营</b>：12-4 月本地化（12 月计算、1 月几何面积、2 月六下数学预习、3 月六下英语语法、4 月押题）；完卡率与证据链；结营仪式＋问卷。<span class="src">04 P32~P33</span></li>
+              <li><b>团报/老带新</b>：两人成团、新老皆有奖；扫码领 100 代金券＋免费 199 元单词营；讲座结束必约老带新（部门标准）。<span class="src">03 P54~P55；第二天01 P3</span></li>
+              <li><b>KOL</b>：识别高潜家长（团送裂变中带人多的），一对一维护、定制裂变方案。<span class="src">02 P5；03 P38</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:18px">
+        <table class="wide">
+          <thead><tr><th>飞轮</th><th>谁做</th><th>做什么</th><th>做到什么标准</th><th>用什么工具</th><th>来源</th></tr></thead>
+          <tbody>
+            <tr><td><b>团送</b></td><td>市场＋学科运营</td><td>5 人成团（邀 4 名六年级家长）团长免费领七上教材 3 本；8 人成团再加送《英语满分作文》；限量制造稀缺</td><td>群内接龙、公示领取名单、晒好评；铺校率/铺班率可查</td><td>送书团机制；教材物料</td><td><span class="src">03 P38</span></td></tr>
+            <tr><td><b>私聊</b></td><td>顾问</td><td>1v1 个性化欢迎、需求精准推荐、咨询解答、生日祝福；深聊记录家长心声</td><td>信任温度计从 0° 升到 40° 以上再谈转化</td><td>企微 1v1；家长标签</td><td><span class="src">01 P38；02 P5；01 P42</span></td></tr>
+            <tr><td><b>社群活动/裂变</b></td><td>社群＋顾问</td><td>欢迎仪式、专属福利、裂变活动、秒杀、邀请奖励</td><td>活动参与率、裂变率可量化</td><td>社群 SOP；群标签</td><td><span class="src">01 P38；02 P5</span></td></tr>
+            <tr><td><b>打卡营</b></td><td>学科运营＋顾问</td><td>12-4 月本地化打卡营（12 月 21 天计算、1 月几何面积、2 月六下数学预习、3 月六下英语语法、4 月小六毕业考押题）</td><td>完卡率、打卡率、补打卡证据链；结营仪式＋问卷调研</td><td>打卡日历、顾问话术库、讲义册、拓展题册、备考宝典、押题密卷</td><td><span class="src">04 P32~P33</span></td></tr>
+            <tr><td><b>团报/老带新</b></td><td>顾问</td><td>两人成团、新老皆有奖；扫码领 100 代金券＋免费 199 元单词营</td><td>讲座结束必约老带新（部门标准）；老带新招生占比可对标</td><td>伙伴计划；代金券；单词营</td><td><span class="src">03 P54~P55；第二天01 P3</span></td></tr>
+            <tr><td><b>KOL</b></td><td>顾问＋社群</td><td>识别高潜家长（团送裂变中带人多的），一对一维护，定制裂变方案</td><td>裂变活动发掘高潜 KOL 可量化</td><td>KOL 名单；1v1 定制方案</td><td><span class="src">02 P5；03 P38</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ 04 ORG ============ -->
+    <section id="org">
+      <div class="sec-head"><span class="num">04</span><h2>组织架构与岗位</h2></div>
+      <p class="sec-lead">引蓄转一体前后编制对照：顾问扩编并拆分入口/非入口，市场团队取消转型，社群缩编转研发，新增学科运营。所有数据为材料时点口径。</p>
+      <div class="divider"></div>
+
+      <div class="org-grid">
+        <div class="org-card">
+          <div class="role">顾问总编制</div>
+          <div class="chg"><span class="before">29</span><span class="arw">→</span><span class="after">42</span><span class="delta">+13</span></div>
+          <p>入口顾问 29、非入口顾问 13；从只负责转化到<b>蓄转一体</b>。<span class="src">03 P28；04 P9</span></p>
+        </div>
+        <div class="org-card">
+          <div class="role">市场团队</div>
+          <div class="chg"><span class="before">4</span><span class="arw">→</span><span class="after" style="color:var(--danger)">取消</span><span class="delta cut">转型</span></div>
+          <p>FY26 市场 4 人 → FY27 转型入口招生专员；淘汰 1、转型成功 3。<span class="src">03 P28、P30</span></p>
+        </div>
+        <div class="org-card">
+          <div class="role">社群运营</div>
+          <div class="chg"><span class="before">5</span><span class="arw">→</span><span class="after">4</span><span class="delta cut">−1</span></div>
+          <p>从「负责社群运营」到「负责研发线上活动，交给顾问执行」。<span class="src">03 P28；04 P9</span></p>
+        </div>
+        <div class="org-card">
+          <div class="role">学科运营</div>
+          <div class="chg"><span class="before">—</span><span class="arw">→</span><span class="after">4</span><span class="delta">新增</span></div>
+          <p>内推外聘学科专员，调 P 端栋才担任学科运营主管。<span class="src">03 P28；04 P9</span></p>
+        </div>
+      </div>
+
+      <div class="bar-panel">
+        <h3>编制前后对照（单位：人；横条长度按 42 人满值等比）</h3>
+        <div class="bar-row"><span class="lbl">顾问</span><div class="bar-track"><div class="bar"><i style="width:69%"></i></div><div class="bar after"><i style="width:100%"></i></div></div></div>
+        <div class="bar-row"><span class="lbl">市场</span><div class="bar-track"><div class="bar"><i style="width:9.5%"></i></div><div class="bar"><i style="width:0%"></i></div></div></div>
+        <div class="bar-row"><span class="lbl">社群</span><div class="bar-track"><div class="bar"><i style="width:11.9%"></i></div><div class="bar after"><i style="width:9.5%"></i></div></div></div>
+        <div class="bar-row"><span class="lbl">学科运营</span><div class="bar-track"><div class="bar"><i style="width:0%"></i></div><div class="bar copper"><i style="width:9.5%"></i></div></div></div>
+        <div class="bar-legend">上条＝一体前，下条＝一体后；灰＝前，墨绿＝后，暖铜＝新增；市场「取消」为 0。<span class="src">来源：03 P28；04 P9</span></div>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:18px">
+        <table>
+          <thead><tr><th>兵种</th><th>一体前</th><th>一体后</th><th>变化说明</th><th>来源</th></tr></thead>
+          <tbody>
+            <tr><td>顾问总编制</td><td>29 人</td><td>42 人（入口 29、非入口 13）</td><td>入口/非入口拆分；顾问从只负责转化到蓄转一体</td><td><span class="src">03 P28；04 P9</span></td></tr>
+            <tr><td>市场团队</td><td>4 人（市场总编制）</td><td><b>取消</b>，转型入口招生专员</td><td>FY26 市场团队 4 人 → FY27 引蓄转落地后转型入口招生专员；淘汰 1、转型成功 3</td><td><span class="src">03 P28、P30</span></td></tr>
+            <tr><td>社群运营</td><td>5 人</td><td>4 人</td><td>社群从「负责社群运营」到「负责研发线上活动，交给顾问执行」</td><td><span class="src">03 P28；04 P9</span></td></tr>
+            <tr><td>学科运营</td><td>—</td><td><b>新增 4 人</b></td><td>内推外聘学科专员，调 P 端栋才担任学科运营主管</td><td><span class="src">03 P28；04 P9</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h3>中台与产能</h3>
+        <ul class="clean">
+          <li><b>中台搭建</b>：学科运营及顾问条线全部并入中台统一管理，直接实现蓄转一体的策划与落地；学科运营分<b>内容中台</b>（学科物料产出）与<b>活动中台</b>（活动策划及活动质检）。<span class="src">来源：04 P9</span></li>
+          <li><b>运营产能</b>：编制增加 17%、产能提升 19%；顾问人次及金额产能均翻倍增长。<span class="tag">材料日期：FY27 Q1 数据</span><span class="src">来源：04 P10</span></li>
+          <li><b>市场转型样本</b>：原市场专员人均收入 11285 元 → 14856 元，提升 31.6%。<span class="tag warn">材料日期：FY26/FY27 对比数据，需与财务确认后再对外引用</span><span class="src">来源：03 P30</span></li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h3>2.2　绩效：从量到质</h3>
+        <ul class="clean">
+          <li>总原则：绩效先行，牵引过程执行，用目标驱动动作，明确<b>从量到质</b>的考核转变；关注点从「资源量和响应速度」转为「资源建联＆蓄养效果」。<span class="src">03 P29</span></li>
+          <li>把原方案的「商机加微率」调整为「<b>近 30 天好友互动率</b>」：目标不低于 20%，每降低 1% 扣 2 分，30 分。<span class="src">03 P29</span></li>
+          <li>商机跟进时效 ≥90%，每降低 1% 扣 2 分，30 分。<span class="src">03 P29</span></li>
+          <li>新增好友量：月初提报目标，完成率每降低 1% 扣 1 分，20 分。<span class="src">03 P29</span></li>
+          <li>月度新增企微好友四备率 ≥80%，每降低 2% 扣 1 分，15 分。<span class="src">03 P29</span></li>
+          <li>新客户满意度评价：新客户参评 10%，每降低 0.5% 扣 1 分。<span class="src">03 P29</span></li>
+          <li><span class="tag red">OCR 待核</span>03 P29 表格左右两栏（原方案/调整后）交错，分值归属以上述调整后口径为准，执行前须回看原 PPTX。<span class="src">03 P29</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2.3　入口/非入口分工</h3>
+        <ul class="clean">
+          <li><b>入口团队</b>：以蓄转一体为主，招生专员负责用户蓄养与转化；持好友数对标 1:1000；好友转化率目标 25%。<span class="tag warn">材料日期：原文第二批试点目标值，是否最新待确认</span><span class="src">02 P16；07 P690</span></li>
+          <li><b>非入口团队</b>：强化非入口顾问签单能力，预约执行；非入口培训专项。<span class="src">02 P17</span></li>
+          <li><b>季度节奏配套</b>：月初引流、月中蓄养、月末转化。<span class="src">03 P23</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 05 SCENES ============ -->
+    <section id="scenes">
+      <div class="sec-head"><span class="num">05</span><h2>四场景 SOP</h2></div>
+      <p class="sec-lead">四张结构化操作卡：电咨、面咨、讲座、私域蓄养。每张按「目标 / 谁做·触发 / 步骤 / 标准 / 工具 / 话术 / 禁止」展开，可照做。</p>
+      <div class="divider"></div>
+
+      <div class="scene-grid">
+        <!-- 电咨 -->
+        <article class="scene">
+          <div class="scene-top"><span class="idx">SOP 3.1</span><h3>电咨（外呼）</h3></div>
+          <div class="scene-body">
+            <dl>
+              <dt>目标</dt><dd>不是成交，是加微信；成交是私域的事。<span class="src">01 P11</span></dd>
+              <dt>谁做 / 触发</dt><dd>顾问；线索进来黄金 30 分钟内破冰／微信 7 天未互动激活／成绩·政策·续费窗口关键外呼。<span class="src">01 P9</span></dd>
+              <dt>15 秒黄金结构</dt><dd>3 秒确认身份 → 5 秒抛场景钩子 → 5 秒讲具体价值 → 2 秒引导加微信。<span class="src">01 P10</span></dd>
+              <dt>步骤</dt><dd><ul><li>破冰外呼 → 抛政策/学科钩子 → 讲清可发资料价值 → 引导加微</li><li>加微即打状态/来源/时间标签（如 <code>2608W1</code>）</li><li>首次沟通后补孩子标签（年级/学科/薄弱点）</li></ul><span class="src">01 P9~P11、P37</span></dd>
+              <dt>标准</dt><dd>加微成功、标签齐全（状态＋来源＋孩子＋时间），未接听不反复追呼。<span class="src">01 P9、P37</span></dd>
+              <dt>工具</dt><dd>企微、标签体系、政策解读/白皮书/行事历/测评报告。<span class="src">01 P11；04 P36</span></dd>
+              <dt>话术卡</dt><dd>破冰「您领取的学科测评报告我帮您发到微信上」；激活「系统提示您有一份专属学习规划还没领取」；关键「中考政策刚出了变化，我帮您整理了解读」。<span class="src">01 P9</span></dd>
+            </dl>
+            <div class="scene-ban"><b>🔴 禁止：</b>外呼谈价、逼单；内部数字（26 财年外呼劳务费 3600 万、电话费 1391 万、罚款 267.6 万）勿对外宣。<span class="src">01 P7</span></div>
+          </div>
+        </article>
+
+        <!-- 面咨 -->
+        <article class="scene">
+          <div class="scene-top"><span class="idx">SOP 3.2</span><h3>面咨</h3></div>
+          <div class="scene-body">
+            <dl>
+              <dt>目标</dt><dd>把政策焦虑转译成学情诊断与学习规划，落到首单。<span class="src">04 P36</span></dd>
+              <dt>谁做 / 入口</dt><dd>顾问；家长带政策问题来（能不能报、能不能上某校、分数够不够）→ 先答政策页再转学情。</dd>
+              <dt>八步流程</dt><dd>接待前准备 → 破冰建信任 → 挖需确认目标 → 学情诊断 → 提供方案 → 异议处理 → 确认报名 → 入班交接与跟进。<span class="src">极客顾问式销售流程与实战话术手册.docx（方法论复用，无 OCR 页码）</span></dd>
+              <dt>标准</dt><dd>挖需追到具体例子与真实影响、复述确认目标；异议先确认顾虑再用资料回答；暂缓时问清卡在课程/时间/费用/家庭商量并约回访。<span class="src">同上，八步面咨第 3、6、7 步</span></dd>
+              <dt>工具</dt><dd>测评、试卷/作业、分年级课程表、样题、分班依据、通关本；SPIN 提问与家长三要素（教育投入、距离接送、家庭决策）。<span class="src">顾问挖需手册_极客数学_90问.docx 等（方法论复用）</span></dd>
+              <dt>政策→学情转译</dt><dd>问「能不能上某校」→ 答资格与路径 → 追最近一次考试/作业实例 → 区分不会/做不对/做不完/不愿做 → 落阶段目标与可观察变化。<span class="src">方法论复用＋04_政策讲座.md P13</span></dd>
+              <dt>三个为什么</dt><dd>为什么学数学、为什么现在学、为什么在这学；对应重要性（真实升学价值）、紧迫性（真实时间节点）、唯一性（可验证课程匹配＋通关本）。<span class="src">培训顾问三个问题_文字排版设计稿.html（方法论复用）；04 P36</span></dd>
+            </dl>
+            <div class="scene-ban"><b>🔴 禁止：</b>承诺提分或择校结果；把班型当升学条件；涨价逼单。<span class="src">方法论复用；04 P36</span></div>
+          </div>
+        </article>
+
+        <!-- 讲座 -->
+        <article class="scene">
+          <div class="scene-top"><span class="idx">SOP 3.3</span><h3>讲座</h3></div>
+          <div class="scene-body">
+            <dl>
+              <dt>目标</dt><dd>引流入口＋需求调研（反馈表）＋<b>结束必约老带新</b>，涟漪模型起点。<span class="src">04_政策讲座.md 三重功能；第二天01 P3</span></dd>
+              <dt>谁做</dt><dd>顾问邀约＋主讲（政策讲座/学科讲座/学霸讲座）＋社群承接。</dd>
+              <dt>会前</dt><dd>扫码占名额（3.14 限量 1000 组）→ 备伴手礼【数学小升初通关本】（市面唯一性）→ 备讲座反馈表 → 邀约话术与话术包全端口统一。<span class="src">3.14 P1；04 P36~P37</span></dd>
+              <dt>会中三段</dt><dd>政策（资格/路径/时间/志愿，历史数据标材料日期）→ 学科（小初数学衔接、考点分布与分值变动、预习规划）→ 规划（打卡营、全年陪跑营、升初护航计划）。<span class="src">04_政策讲座.md 15 条家长问答；03_话术转化.md P37；11.20 P43-44、P62</span></dd>
+              <dt>标准</dt><dd>反馈表收回（孩子姓名/小学学校及班级/讲座感受/衔接完成度/选书意向/打卡营意向/报名意向）；历史数据标材料日期，不当场承诺。<span class="src">04 P37</span></dd>
+              <dt>会后</dt><dd>扫二维码进群 → 领伴手礼 → 交反馈表 → 按报名意向分层跟进 → <b>讲座结束必约老带新</b>。<span class="src">04 P37；第二天01 P3</span></dd>
+              <dt>效果基准</dt><dd>168 场，确邀率 77%、到场率 79%、当场转化率 47%、非开窗期储值率 24%、开窗期平均 55%。<span class="tag warn">材料时点数据，勿当承诺</span><span class="src">04 P36</span></dd>
+            </dl>
+          </div>
+        </article>
+
+        <!-- 私域蓄养 -->
+        <article class="scene">
+          <div class="scene-top"><span class="idx">SOP 3.4</span><h3>私域蓄养</h3></div>
+          <div class="scene-body">
+            <dl>
+              <dt>目标</dt><dd>信任账户盈余，让不买的人愿意买、买的人愿意带；未转化商机回社群再蓄养。<span class="src">01 P40、P43；02 P17</span></dd>
+              <dt>谁做</dt><dd>顾问（1v1）＋社群＋学科运营（内容）。</dd>
+              <dt>步骤</dt><dd><ul><li>加微即打五维标签 → 按「生命周期×阵地」矩阵排内容 → 1v1 按孩子标签推政策页＋学科资料</li><li>社群 10min 切片＋打卡积累＋家庭教育短视频 → 每次触达前自检信任账户</li><li>反馈表/私聊确认报名意向 → 学规签单 → 保温防退 → 老带新</li></ul><span class="src">02 P36~P43；第二天01 P6；01 P38</span></dd>
+              <dt>五维标签</dt><dd>状态（新客/在读/结业未续报/沉睡）、来源（地推/团送/讲座/公开课/老带新/打卡营）、孩子（年级/学科/成绩段/目标校/薄弱点）、家长（焦虑/理性/从众/关系）、时间（<code>2608W1</code>）；互动满 3 轮后打家长标签。<span class="src">02 P37</span></dd>
+              <dt>点圈群矩阵</dt><dd>横轴＝看见→关注→认可→购买→忠诚，纵轴＝朋友圈/1v1/社群，对应新客承接、老客激活、老客复购、老客裂变。<span class="src">01 P38；逐格归因为语义推断，待核</span></dd>
+              <dt>信任温度计</dt><dd>0° 刚加微 → 20° 知道你 → 40° 主动提问 → 60° 愿意见面付费 → 80° 签约 → 100° 主动推荐；别在 0-20° 就要 80° 的结果。<span class="src">01 P42</span></dd>
+              <dt>蜜月期 SOP</dt><dd>添加时自动打时间标签（如 <code>2608W1</code>）挂到蜜月期节奏。<span class="tag red">🔴 原文仅一句，分步动作与时长口径材料未覆盖，需向总部索取完整 SOP</span><span class="src">02 P37、待核清单第 3 条</span></dd>
+              <dt>全年陪跑营</dt><dd>持续引流入群，每月 10min 知识点切片课＋打卡积累＋家庭教育短视频；轻蓄养日常做，重蓄养留给 6 次打卡营。<span class="src">第二天01 P6；04 P15</span></dd>
+            </dl>
+            <div class="scene-ban"><b>🔴 禁止：</b>群发广告、过度推销、响应滞后、话术模板化——信任账户的取款/破产动作。<span class="src">01 P43</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 06 TIME ============ -->
+    <section id="time">
+      <div class="sec-head"><span class="num">06</span><h2>时间节奏</h2></div>
+      <p class="sec-lead">月度节奏、12 月—次年 6 月蓄养日历、物料节奏三块。时间轴为横向滚动视图，手机端左右滑动查看。</p>
+      <div class="divider"></div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3>4.1　月度节奏</h3>
+        <ul class="clean">
+          <li>月初引流 → 月中蓄养 → 月末转化。<span class="src">03 P23</span></li>
+          <li>运营动作配套：精准引流（KOL、团送）→ 重度蓄养（深聊）→ 集中转化（客户分层、老带新、新带新）。<span class="src">03 P23</span></li>
+          <li>西安样本节奏 <span class="tag">材料日期：FY27 规划</span>：1-2 月引流（线索外呼、开学地推团送、通关本邮寄），3 月起叠加分班卷团送裂变、学科打卡营、政策辅导深聊、分层测试、讲座会销，4-5 月七上教材团送，6-7 月老带新/新带新团报与保温控退。<span class="src">03 P33</span></li>
+        </ul>
+      </div>
+
+      <h3 style="font-size:16px;color:var(--navy);margin:0 0 12px">4.2　12 月—次年 6 月蓄养日历（时间轴）</h3>
+      <div class="timeline-scroll">
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-date">12 月</div><div class="tl-card"><b>启动报名</b><br>启动报名节点<span class="src">03 P53</span></div></div>
+          <div class="tl-item"><div class="tl-date">1 月</div><div class="tl-card"><b>社群资料投放</b><br>不做学科打卡性质服务<span class="src">03 P53</span></div></div>
+          <div class="tl-item"><div class="tl-date">2 月</div><div class="tl-card"><b>启动蓄养服务</b><br>寒假收心营（打卡营）<span class="src">03 P53</span></div></div>
+          <div class="tl-item"><div class="tl-date">3 月</div><div class="tl-card"><b>音标打卡营</b><br>打卡营<span class="src">03 P53</span></div></div>
+          <div class="tl-item hot"><div class="tl-date">4 月 18 日</div><div class="tl-card"><b>专属社群维护</b><br>已报名学员单独进群；进群率对标 96%；轻蓄养资料 3 次/周、重蓄养打卡营 1 次/月<span class="src">03 P53</span></div></div>
+          <div class="tl-item"><div class="tl-date">4—6 月</div><div class="tl-card"><b>领跑成长路线图</b><br>小初衔接·思维转型、英语基石·音标训练、文学素养·古诗专题、数学思维·计算进阶；政策切片、家庭教育常识；3 周 9 节小初衔接课<span class="src">03 P53</span></div></div>
+          <div class="tl-item hot"><div class="tl-date">6—7 月</div><div class="tl-card"><b>团报与保温控退</b><br>老带新/新带新团报；伙伴计划、代金券<span class="src">03 P33、P53</span></div></div>
+        </div>
+      </div>
+      <p class="src">材料日期：原文按 12 月—次年 6 月排期；点标记暖铜色为关键节点（来源：03 P53、P33）</p>
+
+      <div class="tbl-wrap" style="margin:18px 0">
+        <table>
+          <thead><tr><th>时间</th><th>动作</th><th>标准/工具</th><th>来源</th></tr></thead>
+          <tbody>
+            <tr><td>12 月</td><td>启动报名</td><td>启动报名节点</td><td><span class="src">03 P53</span></td></tr>
+            <tr><td>1 月</td><td>社群资料投放，不做学科打卡性质服务</td><td>资料投放</td><td><span class="src">03 P53</span></td></tr>
+            <tr><td>2 月</td><td>启动蓄养服务：寒假收心营</td><td>打卡营</td><td><span class="src">03 P53</span></td></tr>
+            <tr><td>3 月</td><td>音标打卡营</td><td>打卡营</td><td><span class="src">03 P53</span></td></tr>
+            <tr><td>4 月 18 日</td><td>启动已报名学员专属社群单独维护</td><td>进群率对标 96%；轻蓄养资料 3 次/周、重蓄养打卡营 1 次/月</td><td><span class="src">03 P53</span></td></tr>
+            <tr><td>4—6 月</td><td>领跑成长路线图：小初衔接·思维转型、英语基石·音标训练、文学素养·古诗专题、数学思维·计算进阶；政策切片投放、家庭教育常识</td><td>3 周 9 节小初衔接课</td><td><span class="src">03 P53</span></td></tr>
+            <tr><td>6—7 月</td><td>老带新/新带新团报活动与保温控退</td><td>伙伴计划、代金券</td><td><span class="src">03 P33、P53</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>4.3　物料节奏</h3>
+        <ul class="clean">
+          <li><b>9-2 月</b>：按家长心声节点做 KOL 团送物料与蓄水营；蓄水营上旬 5-9 天，下旬团送裂变；1-2 月假期无法团送，改用重/轻打卡活动激活已有资源。<span class="src">第二天01 P7</span></li>
+          <li><b>3-7 月</b>：3-5 月蓄水营上旬 5-9 天，为下旬团送和转化铺垫；6 月冲刺期末考，重打卡用效果促转化；7 月带背预习做最后招生冲刺。<span class="src">第二天01 P8</span></li>
+          <li><b>团送礼按节点投放</b>：作文衔接通关本、阅读能力拆解本、计算进阶通关本、核心 1000 词记忆通关本、期末真题卷；物料与打卡营、入群礼形成链接关系。<span class="src">第二天01 P7~P8</span></li>
+          <li><b>青岛节奏</b> <span class="tag">材料日期：FY27/FY28 规划</span>：FY27 10 月 20 日启动引流、前置 1 个月完成资源储备、线下 3 次团送、重度蓄养打卡营 6 次，转化只在 3 次续班窗口与 3/4/5 月新生开窗；FY28 好友储备提前至 8 月底、团送 3 升 6 次、打卡营 12 月提前至 9 月、6 升 7 次。<span class="src">04 P15~P16</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 07 TALK ============ -->
+    <section id="talk">
+      <div class="sec-head"><span class="num">07</span><h2>话术卡与可发资料</h2></div>
+      <p class="sec-lead">话术卡可直接复制；可发资料按政策/学科/活动/转化承接分类，作抓手替代涨价逼单。</p>
+      <div class="divider"></div>
+
+      <div class="tbl-wrap">
+        <table class="wide">
+          <thead><tr><th>场景</th><th>话术</th><th>来源</th></tr></thead>
+          <tbody>
+            <tr><td>破冰外呼（黄金 30 分钟）</td><td>「您领取的学科测评报告我帮您发到微信上」</td><td><span class="src">01 P9</span></td></tr>
+            <tr><td>激活外呼（7 天未互动）</td><td>「系统提示您有一份专属学习规划还没领取」</td><td><span class="src">01 P9</span></td></tr>
+            <tr><td>关键外呼（成绩/政策/续费窗口）</td><td>「中考政策刚出了变化，我帮您整理了解读」</td><td><span class="src">01 P9</span></td></tr>
+            <tr><td>伴手礼唯一性</td><td>「市面唯一做小初对比的数学衔接资料」</td><td><span class="src">04 P37</span></td></tr>
+            <tr><td>到场领取</td><td>「【小升初数学衔接通关本】到场可领取」「【六升初SX衔接通关本】到场可领取」</td><td><span class="src">04 P37</span></td></tr>
+            <tr><td>讲座邀约</td><td>「预约讲座请扫二维码」</td><td><span class="src">04 P37</span></td></tr>
+            <tr><td>学科钩子（数学衔接）</td><td>「如何做好小初数学衔接」（原文 OCR 作「如何健好小初数学痴接」，引用前回看原 PPT）</td><td><span class="src">04 P37</span></td></tr>
+            <tr><td>学科钩子（预习规划）</td><td>「六下如何帮助孩子做好预习规划？」（原文 OCR 错字，待核）</td><td><span class="src">04 P37</span></td></tr>
+            <tr><td>学科钩子（学法）</td><td>「如何学好初中数学」「如何建立孩子主动学习能力」</td><td><span class="src">04 P37</span></td></tr>
+            <tr><td>政策/学科内容钩子</td><td>「25 年中考英语学科的考试规律、考点分布、分值变动、考试难度等信息解读」</td><td><span class="src">04 P37</span></td></tr>
+            <tr><td>家长见证·押题命中</td><td>「他说今天练的题跟期中考的题型一样，这个押题含金量很好」（转发请注明往期学员）</td><td><span class="src">04 P33</span></td></tr>
+            <tr><td>家长见证·内容贴合课堂</td><td>「这次的打卡营内容真不错孩子说跟咱老师上课提到的重点一样」</td><td><span class="src">04 P33</span></td></tr>
+            <tr><td>家长见证·资料全面</td><td>「咱们这次的 A 册资料总结的很全面对我们备考很有帮助」</td><td><span class="src">04 P33</span></td></tr>
+            <tr><td>结营留存</td><td>「孩子很喜欢，如果下次还有类似的打卡营，辛苦再通知我一下」</td><td><span class="src">04 P33</span></td></tr>
+            <tr><td>老带新（讲座结束必做）</td><td>讲座结束必约老带新，部门标准化动作</td><td><span class="src">第二天01 P3</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:16px;color:var(--navy);margin:22px 0 12px">5.2　可发资料清单（政策/学科当抓手，替代涨价逼单）</h3>
+      <div class="card" style="margin-bottom:14px">
+        <p style="margin:0"><b>总口径</b>：减少涨价逼单等话术工具，利用政策、学科相关内容的讲座进行蓄养和转化；符合家长当下需求的<b>学科物料</b>是核心抓手。<span class="src">04 P36；第二天01 P2</span></p>
+      </div>
+      <div class="talk-grid">
+        <div class="talk"><div class="sc">政策类</div><q>资格自查表、公民同招时间对照、年度行事历＋动作清单、三类分数线分开表（资格线/投档线/指标生线）、名额分配按初中分列案例（华英/佛山市实验/惠景，2025 历史材料）、升学白皮书、政策解读切片。</q><span class="src">04_政策讲座.md；03_话术转化.md P36~P37</span></div>
+        <div class="talk"><div class="sc">学科类（伴手礼/团送/蓄养）</div><q>小升初数学衔接通关本、六升初 SX 衔接通关本（市面唯一性）；作文衔接通关本、阅读能力拆解本、计算进阶通关本、核心 1000 词记忆通关本、期末真题卷、七上教材；打卡讲义、拓展题册、备考宝典、押题密卷；10min 知识点切片课。</q><span class="src">04 P37；第二天01 P7~P8、P6；04 P32</span></div>
+        <div class="talk"><div class="sc">活动类</div><q>学科讲座（优秀教师背书）、学霸讲座（学霸经历分享）、打卡营（12-4 月本地化）、全年陪跑营、免费单词营（199 元）、免费学习测评报告。</q><span class="src">04 P37；01 P9；03 P54~P55</span></div>
+        <div class="talk"><div class="sc">转化承接</div><q>讲座反馈表（收薄弱学科/选书意向/打卡营意向/报名意向）→ 按报名意向分层 → 学规签单。</q><span class="src">04 P37</span></div>
+      </div>
+    </section>
+
+    <!-- ============ 08 PENDING ============ -->
+    <section id="pending">
+      <div class="sec-head"><span class="num">08</span><h2>待核清单与原文定位</h2></div>
+      <p class="sec-lead">内容是定稿，照此执行；以下 OCR 存疑项引用前须回看原始 PPTX/PDF，不改正文、只提示核对。</p>
+      <div class="divider"></div>
+      <div class="pending">
+        <h3>🔴 引用前须回看原文</h3>
+        <ul>
+          <li>01 P38 点圈群矩阵逐格为语义推断，非逐字复原；01 P42「热枕」疑「热忱」；02 P42 蜜月期 SOP 仅一句、无分步动作；03 P29 绩效表左右栏交错；03 P53 致家长信 OCR 错字；04 P36/P37 多处讲座钩子错字；11.20 有 23 处媒体未提取、3.14 P4「一贵制」疑「一贯制」。以上引用前须回看原始 PPTX/PDF。<span class="src">来源：各专家速查卡待核清单；质量说明.md</span></li>
+          <li>03 P16 原文「100 好友 → 蓄养 30 → 成单 10 → 每人带 2 → 20 新好友」，<b>30 是蓄养数不是成单数</b>；旧简写作废。<span class="src">来源：01_招生打法.md 待核清单第 1 条</span></li>
+          <li>03 P30 人均收入提升 31.6%、02 P16 好友转化率 25% 等为材料时点/目标值，是否仍为最新口径待总部确认。<span class="src">来源：01_招生打法.md 待核清单第 9、10 条</span></li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>原文定位顺序</h3>
+        <p style="margin:0">本件 → <code>专家速查卡/</code> → <code>page_index.txt</code> 主题词 → <code>extracted/</code> 对应 txt 的 <code>===== 第 N 页 =====</code>；原始文件在 <code>D:\CodeX\新东方\佛山资料</code>。</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>引蓄转业务体系 · SOP 可执行手册（设计版）　｜　内容定稿 <b>2026-12-06</b>　｜　呈现：文档专家　｜　材料时点 2026-12-05，引用须回看原文</footer>
+<a class="to-top" href="#home" aria-label="回到顶部">↑</a>
+
+</body>
+</html>
